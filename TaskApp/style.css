@@ -1,0 +1,389 @@
+/* ==========================================
+   共通スタイル
+   ========================================== */
+:root {
+  --color-primary: #3f6fd8;
+  --color-primary-dark: #2d54ad;
+  --color-bg: #f4f6fb;
+  --color-card: #ffffff;
+  --color-text: #2b2f38;
+  --color-border: #dbe1ea;
+  --color-danger: #d64545;
+  --color-overdue: #c0392b;
+  --color-high: #e67e22;
+  --color-mid: #f1c40f;
+  --color-low: #27ae60;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.site-nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 1rem;
+  font-size: 0.9rem;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.nav-user {
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* ---------- メイン ---------- */
+.site-main {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.site-footer {
+  text-align: center;
+  color: #888;
+  font-size: 0.8rem;
+  padding: 2rem 0;
+}
+
+/* ---------- フォーム ---------- */
+.form-box {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 420px;
+}
+
+.form-box label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+  padding: 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.form-box textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  margin-top: 1rem;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+/* ---------- アラート ---------- */
+.alert {
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.alert-error {
+  background: #fdecea;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+}
+
+.alert ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+/* ---------- 優先度表示 ---------- */
+.priority-overdue {
+  color: var(--color-overdue);
+  font-weight: bold;
+}
+.priority-high {
+  color: var(--color-high);
+  font-weight: bold;
+}
+.priority-mid {
+  color: #b7950b;
+  font-weight: bold;
+}
+.priority-low {
+  color: var(--color-low);
+}
+
+/* ---------- 優先度バッジ ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #fff;
+  margin-right: 0.5rem;
+}
+.badge.priority-overdue {
+  background: var(--color-overdue);
+  color: #fff;
+}
+.badge.priority-high {
+  background: var(--color-high);
+  color: #fff;
+}
+.badge.priority-mid {
+  background: var(--color-mid);
+  color: #4a3b00;
+}
+.badge.priority-low {
+  background: var(--color-low);
+  color: #fff;
+}
+
+/* ---------- モード切替 ---------- */
+.mode-switch {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-outline:hover {
+  background: #eef2fc;
+}
+
+/* ---------- 並び替えリンク ---------- */
+.sort-switch {
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  color: #666;
+}
+
+.sort-switch a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.sort-switch a.active-sort {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* ---------- 課題カード（並行作業モード） ---------- */
+.task-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.task-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-primary);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+}
+
+.task-card-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.task-subject {
+  font-size: 0.8rem;
+  color: #888;
+  margin-left: auto;
+  background: #eef1f7;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+.task-card-body p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.task-start-hint {
+  color: var(--color-primary-dark);
+}
+
+.task-content {
+  background: #f8f9fc;
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  white-space: pre-line;
+}
+
+.task-card-footer {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.task-card-footer a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* ---------- 一個集中モード ---------- */
+.focus-select {
+  margin-bottom: 1.5rem;
+}
+
+.inline-form select {
+  padding: 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+}
+
+.focus-card {
+  border-left-width: 6px;
+}
+
+.step-list {
+  padding-left: 1.4rem;
+}
+
+.step-list li {
+  margin-bottom: 0.5rem;
+}
+
+.step-list li.step-done {
+  color: #999;
+  text-decoration: line-through;
+}
+
+/* ---------- その他 ---------- */
+.empty-message {
+  color: #888;
+  background: #fff;
+  border: 1px dashed var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* ---------- 新規登録・編集フォーム ---------- */
+.form-box-wide {
+  max-width: 560px;
+}
+
+.form-box hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1rem 0;
+}
+
+.step-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.step-row input[type="text"] {
+  flex: 2;
+}
+
+.step-row input[type="number"] {
+  flex: 1;
+}
+
+.btn-remove-step {
+  border: none;
+  background: #f1f1f1;
+  color: #888;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.btn-remove-step:hover {
+  background: #fdecea;
+  color: var(--color-danger);
+}
+
+.btn-small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  align-self: flex-start;
+  margin-top: 0.3rem;
+}
+
+.btn-danger {
+  background: #fff;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+
+.btn-danger:hover {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.delete-form {
+  margin-top: 1rem;
+}
